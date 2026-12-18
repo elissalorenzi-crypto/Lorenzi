@@ -2155,6 +2155,37 @@ Para cada caminho apresente:
             `
           },
           {
+            id: 'profissao-design-interiores',
+            titulo: 'Design de Interiores',
+            subtitulo: 'Informações sobre a carreira',
+            icone: '🛋️',
+            conteudo: `
+              <h3>🛋️ Design de Interiores</h3>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+                <a href="https://wa.me/?text=${encodeURIComponent('Olá! Seguem materiais sobre a profissão de *Design de Interiores*:\n\n🎬 Vídeo 1: https://vt.tiktok.com/ZSbPE4okw/\n🎬 Vídeo 2: https://vt.tiktok.com/ZSbPEqLHX/\n\n🌐 Site com mais informações: https://www.guiadacarreira.com.br/blog/design-de-interiores-2')}" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700">💬 Enviar links por WhatsApp</a>
+                <button onclick="navigator.clipboard.writeText('Olá! Seguem materiais sobre a profissão de Design de Interiores:\\n\\n🎬 Vídeo 1: https://vt.tiktok.com/ZSbPE4okw/\\n🎬 Vídeo 2: https://vt.tiktok.com/ZSbPEqLHX/\\n\\n🌐 Site com mais informações: https://www.guiadacarreira.com.br/blog/design-de-interiores-2').then(()=>toast('Links copiados!'))" style="display:inline-flex;align-items:center;gap:8px;background:#f0f0f0;color:#333;padding:10px 16px;border-radius:8px;border:none;font-size:13px;font-weight:700;cursor:pointer">📋 Copiar links</button>
+              </div>
+
+              <h3>🎬 Vídeos — Conheça profissionais da área</h3>
+              <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px">
+                <a href="https://vt.tiktok.com/ZSbPE4okw/" target="_blank" style="display:flex;align-items:center;gap:10px;background:#010101;color:#fff;padding:12px 16px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:600">
+                  <span style="font-size:22px">🎵</span><span>Ver vídeo 1 no TikTok</span><span style="margin-left:auto;opacity:.6;font-size:11px">↗ abrir</span>
+                </a>
+                <a href="https://vt.tiktok.com/ZSbPEqLHX/" target="_blank" style="display:flex;align-items:center;gap:10px;background:#010101;color:#fff;padding:12px 16px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:600">
+                  <span style="font-size:22px">🎵</span><span>Ver vídeo 2 no TikTok</span><span style="margin-left:auto;opacity:.6;font-size:11px">↗ abrir</span>
+                </a>
+              </div>
+
+              <h3>🌐 Site</h3>
+              <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
+                <a href="https://www.guiadacarreira.com.br/blog/design-de-interiores-2" target="_blank" style="display:flex;align-items:center;gap:10px;background:#8d6e63;color:#fff;padding:12px 16px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:600">
+                  <span style="font-size:20px">🌐</span><span>Guia da Carreira — Design de Interiores</span><span style="margin-left:auto;opacity:.7;font-size:11px">↗ abrir</span>
+                </a>
+              </div>
+            `
+          },
+          {
             id: 'profissao-nutricao',
             titulo: 'Nutrição',
             subtitulo: 'Informações sobre a carreira',
