@@ -2350,3 +2350,8 @@ Quero que você me explique de forma clara, prática e realista:
     ]
   }
 ];
+
+// Mantém as profissões sempre em ordem alfabética (novas entram no lugar certo sozinhas)
+BIB_CARDS.flatMap(c => c.pastas || [])
+  .filter(p => p.id === 'infos-profissoes')
+  .forEach(p => p.atividades.sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR')));
