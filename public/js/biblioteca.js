@@ -1640,8 +1640,8 @@ Para cada caminho apresente:
               <h3>🦷 Odontologia</h3>
 
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
-                <a href="https://wa.me/?text=${encodeURIComponent('Olá! Seguem materiais sobre a profissão de *Odontologia*:\n\n🎬 Vídeo 1: https://youtu.be/Rw78KpCK1M8\n🎬 Vídeo 2: https://vt.tiktok.com/ZSCNVD16g/\n\n🌐 Site com mais informações: https://www.guiadacarreira.com.br/blog/odontologia')}" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700">💬 Enviar links por WhatsApp</a>
-                <button onclick="navigator.clipboard.writeText('Olá! Seguem materiais sobre a profissão de Odontologia:\\n\\n🎬 Vídeo 1: https://youtu.be/Rw78KpCK1M8\\n🎬 Vídeo 2: https://vt.tiktok.com/ZSCNVD16g/\\n\\n🌐 Site com mais informações: https://www.guiadacarreira.com.br/blog/odontologia').then(()=>toast('Links copiados!'))" style="display:inline-flex;align-items:center;gap:8px;background:#f0f0f0;color:#333;padding:10px 16px;border-radius:8px;border:none;font-size:13px;font-weight:700;cursor:pointer">📋 Copiar links</button>
+                <a href="https://wa.me/?text=${encodeURIComponent('Olá! Seguem materiais sobre a profissão de *Odontologia*:\n\n🎬 Vídeo 1: https://youtu.be/Rw78KpCK1M8\n🎬 Vídeo 2: https://vt.tiktok.com/ZSCNVD16g/\n🎬 Vídeo 3: https://vt.tiktok.com/ZSG4eDdU2/\n\n🌐 Site com mais informações: https://www.guiadacarreira.com.br/blog/odontologia')}" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700">💬 Enviar links por WhatsApp</a>
+                <button onclick="navigator.clipboard.writeText('Olá! Seguem materiais sobre a profissão de Odontologia:\\n\\n🎬 Vídeo 1: https://youtu.be/Rw78KpCK1M8\\n🎬 Vídeo 2: https://vt.tiktok.com/ZSCNVD16g/\\n🎬 Vídeo 3: https://vt.tiktok.com/ZSG4eDdU2/\\n\\n🌐 Site com mais informações: https://www.guiadacarreira.com.br/blog/odontologia').then(()=>toast('Links copiados!'))" style="display:inline-flex;align-items:center;gap:8px;background:#f0f0f0;color:#333;padding:10px 16px;border-radius:8px;border:none;font-size:13px;font-weight:700;cursor:pointer">📋 Copiar links</button>
               </div>
 
               <h3>🎬 Vídeos — Conheça profissionais da área</h3>
@@ -1651,7 +1651,12 @@ Para cada caminho apresente:
                 </div>
                 <a href="https://vt.tiktok.com/ZSCNVD16g/" target="_blank" style="display:flex;align-items:center;gap:10px;background:#010101;color:#fff;padding:12px 16px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:600">
                   <span style="font-size:22px">🎵</span>
-                  <span>Ver vídeo no TikTok</span>
+                  <span>Ver vídeo 2 no TikTok</span>
+                  <span style="margin-left:auto;opacity:.6;font-size:11px">↗ abrir</span>
+                </a>
+                <a href="https://vt.tiktok.com/ZSG4eDdU2/" target="_blank" style="display:flex;align-items:center;gap:10px;background:#010101;color:#fff;padding:12px 16px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:600">
+                  <span style="font-size:22px">🎵</span>
+                  <span>Ver vídeo 3 no TikTok</span>
                   <span style="margin-left:auto;opacity:.6;font-size:11px">↗ abrir</span>
                 </a>
               </div>
