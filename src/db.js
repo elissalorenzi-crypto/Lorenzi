@@ -650,6 +650,16 @@ const getFinanceiro = (ano, mes) => {
     ORDER BY a.data, a.hora
   `).all(de, ate);
 
+  // Todas as pendências (qualquer mês) — usadas quando a busca por nome está preenchida
+  const pendentesTodos = db.prepare(`
+    SELECT a.*, p.nome as paciente_nome, p.apelido as paciente_apelido,
+           p.nota_fiscal as paciente_nota_fiscal, p.whatsapp as paciente_whatsapp
+    FROM agendamentos a
+    LEFT JOIN pacientes p ON p.id = a.paciente_id
+    WHERE a.status = 'realizado' AND a.pago=0
+    ORDER BY a.data, a.hora
+  `).all();
+
   const previsaoLista = db.prepare(`
     SELECT a.*, p.nome as paciente_nome
     FROM agendamentos a
@@ -658,7 +668,7 @@ const getFinanceiro = (ano, mes) => {
     ORDER BY a.data, a.hora
   `).all(de, ate);
 
-  return { resumo, porDia, lista, pendentes, previsaoLista };
+  return { resumo, porDia, lista, pendentes, pendentesTodos, previsaoLista };
 };
 
 // Painel simplificado de recebimentos (Em aberto / Em atraso / Pagas / Todas)

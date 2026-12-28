@@ -4420,16 +4420,12 @@ async function loadFinanceiro() {
   if (chkAll) chkAll.checked = false;
   _pendRenderizar();
 
-  // Lista completa
-  if (!data.lista.length) {
-    document.getElementById('fin-lista-tbody').innerHTML = `<tr><td colspan="8" class="text-muted" style="text-align:center;padding:20px">Nenhuma sessão realizada neste período</td></tr>`;
-    _sortState['fin-lista-tbody'] = null;
-  } else {
-    _finPixKey = pixKey;
-    _finPixKeyCnpj = pixKeyCnpj;
-    _sortInit('fin-lista-tbody', data.lista, _renderFinRow, 'data');
-    finListaFiltrar();
-  }
+  // Lista completa (+ pendências de todos os meses, usadas na busca por cliente)
+  _finPendTodos = data.pendentesTodos || [];
+  _finPixKey = pixKey;
+  _finPixKeyCnpj = pixKeyCnpj;
+  _sortInit('fin-lista-tbody', data.lista, _renderFinRow, 'data');
+  finListaFiltrar();
 
   _finIniciarDrag();
   _restaurarFinLayout();
@@ -4684,10 +4680,12 @@ function _sortRender(tbodyId) {
 
 let _finPixKey = '';
 let _finPixKeyCnpj = '';
+let _finPendTodos = []; // pendências de todos os meses (busca por cliente no Controle de Pagamentos)
 const _finFormaLabel = { dinheiro:'Dinheiro', pix:'PIX', credito:'Crédito', debito:'Débito', convenio:'Convênio', transferencia:'TED/PIX' };
 function _renderFinRow(a) {
+  const [nfAno, nfMes] = String(a.data).split('-').map(Number); // mês da própria sessão
   const nfCell = a.paciente_nota_fiscal === 'sim'
-    ? `<button class="btn-nfse" onclick="abrirModalNfse(${a.paciente_id},${_finAno},${_finMes})" title="Emitir NFS-e">📄 NFS-e</button>`
+    ? `<button class="btn-nfse" onclick="abrirModalNfse(${a.paciente_id},${nfAno},${nfMes})" title="Emitir NFS-e">📄 NFS-e</button>`
     : '<span style="color:var(--muted);font-size:11px">—</span>';
   const nfseEmitidaCell = a.nfse_ref
     ? (a.nfse_manual
@@ -4778,15 +4776,22 @@ function finListaFiltrar() {
   if (!s) return;
   const termo = (document.getElementById('fin-lista-busca')?.value || '').toLowerCase().trim();
   let f = s.dados;
-  if (termo) f = f.filter(a => (a.paciente_nome || '').toLowerCase().includes(termo));
+  if (termo) {
+    const casa = a => (a.paciente_nome || '').toLowerCase().includes(termo);
+    f = f.filter(casa);
+    // Ao buscar um cliente, inclui as pendências dele de todos os meses (não só do período)
+    const ids = new Set(f.map(a => a.id));
+    const outrasPend = _finPendTodos.filter(a => casa(a) && !ids.has(a.id));
+    f = f.concat(outrasPend);
+  }
 
-  // Semana: filtra pela semana navegada
+  // Semana: filtra pela semana navegada (na busca por nome, pendências de outras datas continuam)
   if (_finFiltros.has('semana')) {
     const seg = new Date(_finSemanaIni + 'T12:00:00');
     const dom = new Date(seg); dom.setDate(seg.getDate() + 6);
     const de  = _finSemanaIni;
     const ate = dom.toISOString().slice(0, 10);
-    f = f.filter(a => a.data >= de && a.data <= ate);
+    f = f.filter(a => (a.data >= de && a.data <= ate) || (termo && !a.pago));
   }
 
   // Recebido / Pendente
@@ -4807,6 +4812,9 @@ function finListaFiltrar() {
 
   s.dadosFiltrados = f.length < s.dados.length || termo ? f : null;
   _sortRender('fin-lista-tbody');
+  if (!f.length) {
+    document.getElementById('fin-lista-tbody').innerHTML = `<tr><td colspan="10" class="text-muted" style="text-align:center;padding:20px">${termo ? 'Nenhuma sessão encontrada para este cliente' : 'Nenhuma sessão realizada neste período'}</td></tr>`;
+  }
 }
 
 function _pendRenderizar() {
